@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const API_BASE = "https://mansik-santulan-score.onrender.com";
+  const API_BASE = "";
   const THEME_STORAGE_KEY = "mental-health-signal-theme";
 
   const $ = (id) => document.getElementById(id);
