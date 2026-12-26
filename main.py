@@ -1,3 +1,6 @@
+import logging
+from pathlib import Path
+
 import joblib
 import pandas as pd
 from fastapi import FastAPI
@@ -5,8 +8,25 @@ from pydantic import BaseModel, Field
 from typing import Literal
 from fastapi.middleware.cors import CORSMiddleware
 
-model = joblib.load('Mental_Health_Model.pkl')
-top_countries = ['Other','India','USA','Canada','Australia','UK','Germany','Mexico','Turkey','France']
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+BASE_DIR = Path(__file__).resolve().parent
+MODEL_PATH = BASE_DIR / "Mental_Health_Model.pkl"
+
+logger.info("Loading model from: %s", MODEL_PATH)
+
+try:
+    model = joblib.load(MODEL_PATH)
+    logger.info("Model loaded successfully!")
+except Exception:
+    logger.exception("Failed to load prediction model")
+    raise
+
+top_countries = [
+    'Other', 'India', 'USA', 'Canada', 'Australia',
+    'UK', 'Germany', 'Mexico', 'Turkey', 'France'
+]
 
 app = FastAPI()
 
